@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: petalsona-gallery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: petalsona-gallery
+  template:
+    metadata:
+      labels:
+        app: petalsona-gallery
+    spec:
+      containers:
+        - name: gallery
+          image: <your-registry>/petalsona-gallery-docker:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: petalsona-gallery
+spec:
+  type: LoadBalancer
+  selector:
+    app: petalsona-gallery
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
